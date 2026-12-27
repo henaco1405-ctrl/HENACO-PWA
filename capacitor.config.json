@@ -1,0 +1,6 @@
+{
+  "appId": "ir.henaco.app",
+  "appName": "HENACO",
+  "webDir": "www",
+  "server": { "androidScheme": "https" }
+}

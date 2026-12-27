@@ -1,0 +1,17 @@
+{
+  "name": "henaco-pwa",
+  "version": "4.0.0",
+  "private": true,
+  "description": "HENACO Smart Security — PWA + Android APK (Capacitor)",
+  "scripts": {
+    "web:prepare": "mkdir -p www && cp -f index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png apple-touch-icon.png remote.jpg www/ 2>/dev/null; true",
+    "cap:sync": "npm run web:prepare && npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
