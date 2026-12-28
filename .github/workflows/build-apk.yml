@@ -3,6 +3,8 @@ on:
   push:
     branches: [ main ]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -30,3 +32,14 @@ jobs:
         with:
           name: HENACO-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK to Release v4.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v4.0.0
+          name: HENACO v4.0.0
+          body: |
+            HENACO Smart Security PWA + Android APK (debug build for testing).
+            Website: www.henaco.ir
+            Online PWA: https://henaco1405-ctrl.github.io/HENACO-PWA/
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          fail_on_unmatched_files: true
